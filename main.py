@@ -3,7 +3,7 @@ from constants import *
 from player import *
 from circleshape import *
 from asteroidfield import *
-
+import sys
 def main():
     pygame.init()
     clock = pygame.time.Clock()
@@ -20,12 +20,19 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    #start of game loop
     while True:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
         screen.fill((0, 0, 0))
+        # update
         updateable.update(dt)
+        for thing in asteroids:
+            if player.collision(thing) == True:
+                print("Game over!")
+                sys.exit()
+        # draw
         for thing in drawable:
             thing.draw(screen)
         pygame.display.flip()
