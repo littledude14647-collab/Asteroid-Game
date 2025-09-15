@@ -37,6 +37,11 @@ def main():
             if player.collision(thing) == True:
                 print("Game over!")
                 sys.exit()
+        for thing in asteroids:
+            for something in shots:
+                if thing.collision(something) == True:
+                    thing.kill()
+                    something.kill()
         # draw
         for thing in drawable:
             thing.draw(screen)
