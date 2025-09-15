@@ -40,7 +40,7 @@ def main():
         for thing in asteroids:
             for something in shots:
                 if thing.collision(something) == True:
-                    thing.kill()
+                    thing.split()
                     something.kill()
         # draw
         for thing in drawable:
