@@ -4,16 +4,21 @@ from player import *
 from circleshape import *
 from asteroidfield import *
 import sys
+from shot import *
 def main():
     pygame.init()
     clock = pygame.time.Clock()
     dt = 0
+    #groups
     updateable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+    #containers
     Player.containers = (updateable, drawable)
     Asteroid.containers = (updateable, drawable, asteroids)
     AsteroidField.containers = (updateable)
+    Shot.containers = (shots, updateable, drawable)
     player = Player((SCREEN_WIDTH/2), (SCREEN_HEIGHT/2))
     asteroidfield = AsteroidField()
     print("Starting Asteroids!")
